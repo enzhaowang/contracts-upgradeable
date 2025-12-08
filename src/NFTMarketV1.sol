@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import "@openzeppelin/contracts-upgradeable/token/ERC721/IERC721Upgradeable.sol";
+import "@openzeppelin/contracts/token/ERC721/IERC721.sol";
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
@@ -11,7 +11,7 @@ contract NftMarketV1 is Initializable, OwnableUpgradeable {
         uint256 price;
     }
 
-    IERC721Upgradeable public nft;
+    IERC721 public nft;
     mapping(uint256 => Listing) public listings;
 
     /// @custom:oz-upgrades-unsafe-allow constructor
@@ -20,8 +20,8 @@ contract NftMarketV1 is Initializable, OwnableUpgradeable {
     }
 
     function initialize(address _nft) public initializer {
-        __Ownable_init();
-        nft = IERC721Upgradeable(_nft);
+        __Ownable_init(msg.sender);
+        nft = IERC721(_nft);
     }
 
     /// 普通 on-chain list

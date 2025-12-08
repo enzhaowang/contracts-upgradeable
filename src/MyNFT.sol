@@ -16,7 +16,7 @@ contract MyNFT is Initializable, ERC721URIStorageUpgradeable, OwnableUpgradeable
     function initialize(string memory name_, string memory symbol_) public initializer {
         __ERC721_init(name_, symbol_);
         __ERC721URIStorage_init();
-        __Ownable_init();
+        __Ownable_init(msg.sender);
         nextTokenId = 1;
     }
 
