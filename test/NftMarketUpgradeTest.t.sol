@@ -122,8 +122,7 @@ contract NftMarketUpgradeTest is Test {
         assertEq(s2, seller, "V2: listWithSig seller mismatch");
         assertEq(p2, price2, "V2: listWithSig price mismatch");
 
-        // 3.6 检查防重放逻辑：digest 已使用，nonce 自增
-        assertTrue(marketV2.usedDigests(digest), "digest should be marked used");
+        // 3.6 检查防重放逻辑：nonce 自增
         assertEq(
             marketV2.nonces(seller),
             nonce + 1,
@@ -132,7 +131,7 @@ contract NftMarketUpgradeTest is Test {
 
         // 再次使用同一个签名应失败（防重放）
         vm.prank(buyer);
-        vm.expectRevert(bytes("digest used"));
+        vm.expectRevert(bytes("invalid signature"));
         marketV2.listWithSig(tokenId2, price2, seller, v, r, s);
     }
 }

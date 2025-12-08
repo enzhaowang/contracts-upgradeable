@@ -5,8 +5,6 @@ import "./NftMarketV1.sol";
 
 /// @custom:oz-upgrades-from NftMarketV1
 contract NftMarketV2 is NftMarketV1 {
-    // digest => used?
-    mapping(bytes32 => bool) public usedDigests;
     // seller => nonce
     mapping(address => uint256) public nonces;
 
@@ -44,8 +42,6 @@ contract NftMarketV2 is NftMarketV1 {
             )
         );
 
-        require(!usedDigests[digest], "digest used");
-
         // 2. 恢复签名地址（兼容 signMessage）
         address signer = ecrecover(
             keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", digest)),
@@ -56,8 +52,7 @@ contract NftMarketV2 is NftMarketV1 {
 
         require(signer == seller, "invalid signature");
 
-        // 3. 防重放：标记 digest 已使用，nonce++
-        usedDigests[digest] = true;
+        // 3. 防重放：nonce++
         nonces[seller] = nonce + 1;
 
         // 4. 基本 NFT 权限检查（防止期间转手或取消 approve）
